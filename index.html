@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apps by Benjamin Lobet</title>
+<meta name="description" content="Free Android and web apps by Benjamin Lobet: Game Timer, Recipe Book and WeChMap. No ads, no accounts.">
+<meta property="og:title" content="Apps by Benjamin Lobet">
+<meta property="og:description" content="Game Timer, Recipe Book and WeChMap: small free apps for everyday life. No ads, no accounts.">
+<meta property="og:image" content="https://lobetb.github.io/assets/gametimer/poster.jpg">
+<meta property="og:url" content="https://lobetb.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314181F'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23F2F3F5'%3EBL%3C/text%3E%3C/svg%3E">
+<style>
+  @font-face { font-family: 'Jakarta'; src: url('assets/fonts/plus-jakarta-sans-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+  @font-face { font-family: 'Jakarta'; src: url('assets/fonts/plus-jakarta-sans-latin-800-normal.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+  @font-face { font-family: 'Inter'; src: url('assets/fonts/inter.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+  /* Layout: one centred column; a short intro, then one section per app (icon and text, media where there is some), then a quiet footer. */
+  :root {
+    --bg: #F6F5F2;
+    --surface: #FFFFFF;
+    --line: #E3E1DC;
+    --fg: #17191E;
+    --dim: #5C616B;
+    --faint: #8A8F98;
+    --display: 'Jakarta', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --body: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --gametimer: #2F6FEB;
+    --recipebook: #2E7D32;
+    --wechmap: #C2410C;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0E1014; --surface: #171A21; --line: #262A33; --fg: #F2F3F5; --dim: #A3A9B4; --faint: #737985;
+      --gametimer: #6B9BFF; --recipebook: #6CC070; --wechmap: #F07A45;
+      color-scheme: dark;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 400 17px/1.6 var(--body);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap {
+    max-width: 1040px; margin: 0 auto;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+
+  /* Intro */
+  header.intro { padding-block: clamp(48px, 9vw, 96px) clamp(28px, 5vw, 48px); }
+  .who { font: 700 15px/1 var(--body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); margin: 0 0 18px; }
+  h1 { font: 800 clamp(38px, 6.4vw, 68px)/1.04 var(--display); letter-spacing: -0.03em; margin: 0; max-width: 14ch; text-wrap: balance; }
+  .lede { color: var(--dim); font-size: clamp(17px, 2vw, 20px); max-width: 58ch; margin: 22px 0 0; }
+  .jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; padding: 0; list-style: none; }
+  .jump a {
+    display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 7px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--line); text-decoration: none; font-weight: 600; font-size: 15px;
+  }
+  .jump img { width: 28px; height: 28px; border-radius: 8px; }
+
+  /* App sections */
+  .app { border-top: 1px solid var(--line); padding-block: clamp(40px, 6vw, 72px); }
+  .app-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .app.has-media .app-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
+  @media (max-width: 860px) { .app.has-media .app-grid { grid-template-columns: minmax(0, 1fr); } }
+  .app-head { display: flex; align-items: center; gap: 18px; }
+  .app-icon { width: 76px; height: 76px; border-radius: 20px; flex: none; box-shadow: 0 1px 0 rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.10); }
+  .app-icon.light-tile { background: #fff; padding: 12px; border: 1px solid var(--line); }
+  .platform { font: 700 13px/1 var(--body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+  h2 { font: 800 clamp(30px, 4vw, 42px)/1.05 var(--display); letter-spacing: -0.025em; margin: 0; }
+  .pitch { font-size: clamp(18px, 2.1vw, 21px); color: var(--fg); margin: 20px 0 0; max-width: 46ch; text-wrap: pretty; }
+  .features { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; max-width: 60ch; }
+  .features li { position: relative; padding-left: 26px; color: var(--dim); }
+  .features li::before { content: ""; position: absolute; left: 4px; top: 0.62em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+  .facts li { font-size: 14px; font-weight: 600; color: var(--dim); padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 12px;
+    font: 600 16px/1.2 var(--body); text-decoration: none; border: 1px solid var(--line); background: var(--surface); color: var(--fg);
+  }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .btn.primary { color: #0E1014; } }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .btn:hover { filter: brightness(1.06); }
+  a:focus-visible, video:focus-visible { outline: 3px solid var(--accent, #2F6FEB); outline-offset: 3px; }
+  .note { font-size: 14px; color: var(--faint); margin: 16px 0 0; max-width: 60ch; }
+
+  .media { border-radius: 18px; overflow: hidden; background: #000; border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(0,0,0,0.18); aspect-ratio: 16 / 9; max-width: 100%; }
+  .media video { display: block; width: 100%; height: 100%; }
+
+  #gametimer { --accent: var(--gametimer); }
+  #recipebook { --accent: var(--recipebook); }
+  #wechmap { --accent: var(--wechmap); }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--line); padding-block: 48px 64px; text-align: center; color: var(--faint); font-size: 14px; }
+  .support { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 28px; }
+  .kofi { display: inline-flex; padding: 8px 18px; border-radius: 999px; background: #F2F3F5; border: 1px solid var(--line); }
+  .kofi img { width: 66px; height: 18px; display: block; }
+  footer p { margin: 6px 0; }
+
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+
+<header class="intro wrap">
+  <p class="who">Benjamin Lobet</p>
+  <h1>Small apps for everyday life</h1>
+  <p class="lede">I build these apps with AI coding assistants to solve my own small problems: timing board game turns, keeping my recipes, finding mushrooms in the woods. They are free, with no ads and no accounts.</p>
+  <ul class="jump">
+    <li><a href="#gametimer"><img src="assets/gametimer/icon.png" alt="">Game Timer</a></li>
+    <li><a href="#recipebook"><img src="assets/recipebook/icon.png" alt="" style="background:#fff;padding:4px">Recipe Book</a></li>
+    <li><a href="#wechmap"><img src="assets/wechmap/icon.png" alt="">WeChMap</a></li>
+  </ul>
+</header>
+
+<main>
+  <section class="app has-media" id="gametimer" aria-labelledby="gametimer-title">
+    <div class="wrap app-grid">
+      <div>
+        <div class="app-head">
+          <img class="app-icon" src="assets/gametimer/icon.png" alt="Game Timer icon" width="76" height="76">
+          <div>
+            <p class="platform">Android</p>
+            <h2 id="gametimer-title">Game Timer</h2>
+          </div>
+        </div>
+        <p class="pitch">The turn timer for board games. Put your phone on the table and tap the screen when your turn is over.</p>
+        <ul class="features">
+          <li>20 popular games ready to play, from Rummikub (1 minute per turn) to Catan</li>
+          <li>Time per turn, or a chess clock where each player has a time budget</li>
+          <li>Any number of players, your own games, undo and pause</li>
+          <li>See who took the longest when the game ends</li>
+        </ul>
+        <ul class="facts">
+          <li>English · Français</li>
+          <li>Works offline</li>
+          <li>No ads</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/lobetb/GameTimer/releases/latest">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+            Download the APK
+          </a>
+          <a class="btn" href="https://github.com/lobetb/GameTimer">Source code</a>
+        </div>
+      </div>
+      <div class="media">
+        <video controls playsinline preload="none" poster="assets/gametimer/poster.jpg" aria-label="Game Timer promo video, 39 seconds">
+          <source src="assets/gametimer/promo.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section class="app" id="recipebook" aria-labelledby="recipebook-title">
+    <div class="wrap app-grid">
+      <div>
+        <div class="app-head">
+          <img class="app-icon light-tile" src="assets/recipebook/icon.png" alt="Recipe Book icon" width="76" height="76">
+          <div>
+            <p class="platform">Android · Google Play</p>
+            <h2 id="recipebook-title">Recipe Book</h2>
+          </div>
+        </div>
+        <p class="pitch">All your recipes in one place. Paste a link to a recipe and the app pulls out the ingredients and the steps.</p>
+        <ul class="features">
+          <li>Import recipes from websites and social media links, or type them in yourself</li>
+          <li>Change the number of servings and the quantities follow</li>
+          <li>Add ingredients to a shopping list in one tap</li>
+          <li>Share a recipe as text, as a link or as a Recipe Book file, and back everything up to Google Drive</li>
+        </ul>
+        <ul class="facts">
+          <li>English · Français · Español</li>
+          <li>Favourites, tags and filters</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.blobet.recipebook">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 2.8c-.3.3-.5.8-.5 1.4v15.6c0 .6.2 1.1.5 1.4l8.7-9.2-8.7-9.2Zm9.8 10.3 2.7 2.8-11 6.2c-.4.2-.8.3-1.1.2l9.4-9.2Zm0-2.2L4.9 1.7c.3-.1.7 0 1.1.2l11 6.2-2.7 2.8Zm3.9-2 3 1.7c.9.5.9 1.3 0 1.8l-3 1.7-3-3 3-2.2Z"/></svg>
+            Get it on Google Play
+          </a>
+          <a class="btn" href="https://github.com/lobetb/RecipeBook">Source code</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="app" id="wechmap" aria-labelledby="wechmap-title">
+    <div class="wrap app-grid">
+      <div>
+        <div class="app-head">
+          <img class="app-icon" src="assets/wechmap/icon.png" alt="WeChMap icon" width="76" height="76">
+          <div>
+            <p class="platform">Web app · Android</p>
+            <h2 id="wechmap-title">WeChMap</h2>
+          </div>
+        </div>
+        <p class="pitch">Where to find wild mushrooms in Belgium, today and in the coming week.</p>
+        <ul class="features">
+          <li>A heat map for the 10 most foraged mushrooms, from ceps and chanterelles to morels</li>
+          <li>Built from vegetation, soil, terrain, public observations and the weather forecast</li>
+          <li>Tap any spot to see why it scores high or low, and find the best spots nearby</li>
+          <li>Log your own finds with a photo; they stay on your phone and work offline</li>
+          <li>A species guide with the season, the habitat and the dangerous look-alikes</li>
+        </ul>
+        <ul class="facts">
+          <li>Belgium</li>
+          <li>10 species</li>
+          <li>500 m grid</li>
+          <li>7-day forecast</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="https://lobetb.github.io/WeChMap/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14"/></svg>
+            Open the map
+          </a>
+          <a class="btn" href="https://github.com/lobetb/WeChMap/releases/latest">Android APK</a>
+          <a class="btn" href="https://github.com/lobetb/WeChMap">Source code</a>
+        </div>
+        <p class="note">The map shows where conditions are good, not where mushrooms are. Never eat a mushroom you cannot identify with certainty.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="support">
+      <span>If you would like, you can support me on Ko-fi</span>
+      <a class="kofi" href="https://ko-fi.com/blobet" aria-label="Support on Ko-fi"><img src="assets/kofi.png" alt="Ko-fi" width="66" height="18"></a>
+    </div>
+    <p>More on <a href="https://github.com/lobetb">GitHub</a></p>
+    <p>© 2026 Benjamin Lobet</p>
+  </div>
+</footer>
+
+</body>
+</html>
