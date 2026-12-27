@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Apps by Benjamin Lobet</title>
-<meta name="description" content="Free Android and web apps by Benjamin Lobet: Game Timer, Recipe Book and WeChMap. No ads, no accounts.">
+<meta name="description" content="Free Android and web apps by Benjamin Lobet: Game Timer, Recipe Book, WeChMap and Pickle. No ads, no accounts.">
 <meta property="og:title" content="Apps by Benjamin Lobet">
-<meta property="og:description" content="Game Timer, Recipe Book and WeChMap: small free apps for everyday life. No ads, no accounts.">
+<meta property="og:description" content="Game Timer, Recipe Book, WeChMap and Pickle: small free apps for everyday life. No ads, no accounts.">
 <meta property="og:image" content="https://lobetb.github.io/assets/gametimer/poster.jpg">
 <meta property="og:url" content="https://lobetb.github.io/">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,11 +29,12 @@
     --gametimer: #2F6FEB;
     --recipebook: #2E7D32;
     --wechmap: #C2410C;
+    --pickle: #667300;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #0E1014; --surface: #171A21; --line: #262A33; --fg: #F2F3F5; --dim: #A3A9B4; --faint: #737985;
-      --gametimer: #6B9BFF; --recipebook: #6CC070; --wechmap: #F07A45;
+      --gametimer: #6B9BFF; --recipebook: #6CC070; --wechmap: #F07A45; --pickle: #DCE65F;
       color-scheme: dark;
     }
   }
@@ -98,6 +99,7 @@
   #gametimer { --accent: var(--gametimer); }
   #recipebook { --accent: var(--recipebook); }
   #wechmap { --accent: var(--wechmap); }
+  #pickle { --accent: var(--pickle); }
 
   /* Footer */
   footer { border-top: 1px solid var(--line); padding-block: 48px 64px; text-align: center; color: var(--faint); font-size: 14px; }
@@ -114,11 +116,12 @@
 <header class="intro wrap">
   <p class="who">Benjamin Lobet</p>
   <h1>Small apps for everyday life</h1>
-  <p class="lede">I build these apps with AI coding assistants to solve my own small problems: timing board game turns, keeping my recipes, finding mushrooms in the woods. They are free, with no ads and no accounts.</p>
+  <p class="lede">I build these apps with AI coding assistants to solve my own small problems: timing board game turns, keeping my recipes, finding mushrooms in the woods, drawing names at random. They are free, with no ads and no accounts.</p>
   <ul class="jump">
     <li><a href="#gametimer"><img src="assets/gametimer/icon.png" alt="">Game Timer</a></li>
     <li><a href="#recipebook"><img src="assets/recipebook/icon.png" alt="" style="background:#fff;padding:4px">Recipe Book</a></li>
     <li><a href="#wechmap"><img src="assets/wechmap/icon.png" alt="">WeChMap</a></li>
+    <li><a href="#pickle"><img src="assets/pickle/icon.png" alt="">Pickle</a></li>
   </ul>
 </header>
 
@@ -226,6 +229,39 @@
           <a class="btn" href="https://github.com/lobetb/WeChMap">Source code</a>
         </div>
         <p class="note">The map shows where conditions are good, not where mushrooms are. Never eat a mushroom you cannot identify with certainty.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="app" id="pickle" aria-labelledby="pickle-title">
+    <div class="wrap app-grid">
+      <div>
+        <div class="app-head">
+          <img class="app-icon" src="assets/pickle/icon.png" alt="Pickle icon" width="76" height="76">
+          <div>
+            <p class="platform">Android</p>
+            <h2 id="pickle-title">Pickle</h2>
+          </div>
+        </div>
+        <p class="pitch">Random draws from a range of numbers, a list of names or any numbers you type in.</p>
+        <ul class="features">
+          <li>Draw up to 1,000 results at once, with or without repeats</li>
+          <li>Keep what was already drawn out of the next draws</li>
+          <li>Reveal the results one at a time, for a raffle or a prize draw</li>
+          <li>Save your lists and look back at your last 50 draws</li>
+        </ul>
+        <ul class="facts">
+          <li>English · Français</li>
+          <li>Works offline</li>
+          <li>No ads</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/lobetb/Pickle/releases/latest">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+            Download the APK
+          </a>
+          <a class="btn" href="https://github.com/lobetb/Pickle">Source code</a>
+        </div>
       </div>
     </div>
   </section>
