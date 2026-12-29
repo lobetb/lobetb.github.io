@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Apps by Benjamin Lobet</title>
-<meta name="description" content="Free Android and web apps by Benjamin Lobet: Game Timer, Recipe Book, WeChMap and Pickle. No ads, no accounts.">
+<meta name="description" content="Free Android and web apps by Benjamin Lobet: Game Timer, Recipe Book, WeChMap, Pickle and Still Standing. No ads, no accounts.">
 <meta property="og:title" content="Apps by Benjamin Lobet">
-<meta property="og:description" content="Game Timer, Recipe Book, WeChMap and Pickle: small free apps for everyday life. No ads, no accounts.">
+<meta property="og:description" content="Game Timer, Recipe Book, WeChMap, Pickle and Still Standing: small free apps for everyday life. No ads, no accounts.">
 <meta property="og:image" content="https://lobetb.github.io/assets/gametimer/poster.jpg">
 <meta property="og:url" content="https://lobetb.github.io/">
 <meta name="twitter:card" content="summary_large_image">
@@ -30,11 +30,12 @@
     --recipebook: #2E7D32;
     --wechmap: #C2410C;
     --pickle: #667300;
+    --stillstanding: #B3282D;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #0E1014; --surface: #171A21; --line: #262A33; --fg: #F2F3F5; --dim: #A3A9B4; --faint: #737985;
-      --gametimer: #6B9BFF; --recipebook: #6CC070; --wechmap: #F07A45; --pickle: #DCE65F;
+      --gametimer: #6B9BFF; --recipebook: #6CC070; --wechmap: #F07A45; --pickle: #DCE65F; --stillstanding: #FF8A86;
       color-scheme: dark;
     }
   }
@@ -100,6 +101,7 @@
   #recipebook { --accent: var(--recipebook); }
   #wechmap { --accent: var(--wechmap); }
   #pickle { --accent: var(--pickle); }
+  #stillstanding { --accent: var(--stillstanding); }
 
   /* Footer */
   footer { border-top: 1px solid var(--line); padding-block: 48px 64px; text-align: center; color: var(--faint); font-size: 14px; }
@@ -116,12 +118,13 @@
 <header class="intro wrap">
   <p class="who">Benjamin Lobet</p>
   <h1>Small apps for everyday life</h1>
-  <p class="lede">I build these apps with AI coding assistants to solve my own small problems: timing board game turns, keeping my recipes, finding mushrooms in the woods, drawing names at random. They are free, with no ads and no accounts.</p>
+  <p class="lede">I build these apps with AI coding assistants to solve my own small problems: timing board game turns, tracking hit points, keeping my recipes, finding mushrooms in the woods, drawing names at random. They are free, with no ads and no accounts.</p>
   <ul class="jump">
     <li><a href="#gametimer"><img src="assets/gametimer/icon.png" alt="">Game Timer</a></li>
     <li><a href="#recipebook"><img src="assets/recipebook/icon.png" alt="" style="background:#fff;padding:4px">Recipe Book</a></li>
     <li><a href="#wechmap"><img src="assets/wechmap/icon.png" alt="">WeChMap</a></li>
     <li><a href="#pickle"><img src="assets/pickle/icon.png" alt="">Pickle</a></li>
+    <li><a href="#stillstanding"><img src="assets/stillstanding/icon.png" alt="">Still Standing</a></li>
   </ul>
 </header>
 
@@ -261,6 +264,34 @@
             Download the APK
           </a>
           <a class="btn" href="https://github.com/lobetb/Pickle">Source code</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="app" id="stillstanding" aria-labelledby="stillstanding-title">
+    <div class="wrap app-grid">
+      <div>
+        <div class="app-head">
+          <img class="app-icon" src="assets/stillstanding/icon.png" alt="Still Standing icon" width="76" height="76">
+          <div>
+            <p class="platform">Android</p>
+            <h2 id="stillstanding-title">Still Standing</h2>
+          </div>
+        </div>
+        <p class="pitch">A hit point tracker for any game. Set your starting HP, then add or remove 1, 5 or 10 with one tap.</p>
+        <ul class="features">
+          <li>Your game is saved when you close the app, and undo takes back a mistap</li>
+          <li>Roll any dice, from a d4 to a d100 or any number of sides, up to 20 at once</li>
+          <li>Five looks: normal, sci-fi, steampunk, futuristic and medieval fantasy</li>
+        </ul>
+        <ul class="facts">
+          <li>English · Français</li>
+          <li>Works offline</li>
+          <li>No ads</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/lobetb/Still-Standing">Source code</a>
         </div>
       </div>
     </div>
